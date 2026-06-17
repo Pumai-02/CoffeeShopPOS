@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Monthly Report')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/layout :: topbar('Monthly Sales Report')}"></div>
+        <section class="panel">
+            <form class="filter-bar" th:action="@{/reports/monthly}" method="get">
+                <input class="form-control" type="month" name="month" th:value="${month}">
+                <button class="btn btn-primary" type="submit">Run Report</button>
+            </form>
+            <div class="stats-grid two">
+                <div class="stat-card"><span>Orders</span><strong th:text="${orderCount}">0</strong></div>
+                <div class="stat-card"><span>Revenue</span><strong th:text="${'$' + #numbers.formatDecimal(revenue, 1, 2)}">$0.00</strong></div>
+            </div>
+            <h2>Best Selling Products</h2>
+            <table class="table">
+                <thead><tr><th>Product</th><th>Quantity</th><th>Revenue</th></tr></thead>
+                <tbody><tr th:each="row : ${bestSellers}"><td th:text="${row[0]}"></td><td th:text="${row[1]}"></td><td th:text="${'$' + #numbers.formatDecimal(row[2], 1, 2)}"></td></tr></tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

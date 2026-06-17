@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('POS')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="content pos-content">
+        <div th:replace="~{fragments/layout :: topbar('Point of Sale')}"></div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        <div class="pos-layout">
+            <section class="product-pane">
+                <form class="filter-bar" th:action="@{/pos}" method="get">
+                    <input class="form-control" name="keyword" th:value="${keyword}" placeholder="Search drinks, pastries, or menu items">
+                    <button class="btn btn-outline-primary" type="submit">Search</button>
+                </form>
+                <div class="category-strip">
+                    <a th:href="@{/pos}" th:classappend="${categoryId == null} ? 'active'">All</a>
+                    <a th:each="category : ${categories}" th:href="@{/pos(categoryId=${category.id})}" th:text="${category.name}" th:classappend="${category.id == categoryId} ? 'active'">Coffee</a>
+                </div>
+                <div class="product-grid">
+                    <button type="button" class="product-card"
+                            th:each="product : ${products}"
+                            th:data-id="${product.id}"
+                            th:data-name="${product.name}"
+                            th:data-price="${product.price}"
+                            onclick="addToCart(this)">
+                        <img th:src="${#strings.isEmpty(product.imageUrl) ? '/uploads/default-coffee.svg' : product.imageUrl}"
+                             onerror="this.onerror=null;this.src='/uploads/default-coffee.svg';" alt="">
+                        <span th:text="${product.category.name}" class="category-label">Coffee</span>
+                        <strong th:text="${product.name}">Latte</strong>
+                        <em th:text="${'$' + #numbers.formatDecimal(product.price, 1, 2)}">$0.00</em>
+                    </button>
+                </div>
+            </section>
+            <aside class="cart-pane">
+                <h2>Shopping Cart</h2>
+                <form th:action="@{/pos/order}" method="post" id="orderForm">
+                    <div id="cartItems" class="cart-items"></div>
+                    <div id="cartInputs"></div>
+                    <div class="cart-totals">
+                        <div><span>Subtotal</span><strong id="subtotalText">$0.00</strong></div>
+                        <div>
+                            <span>Discount</span>
+                            <input class="form-control form-control-sm money-input" type="number" min="0" step="0.01" name="discount" id="discountInput" value="0">
+                        </div>
+                        <div><span>Tax 8%</span><strong id="taxText">$0.00</strong></div>
+                        <div class="grand-total"><span>Total</span><strong id="totalText">$0.00</strong></div>
+                    </div>
+                    <label class="form-label mt-3">Payment Method</label>
+                    <select class="form-select" name="paymentMethod">
+                        <option th:each="method : ${paymentMethods}" th:value="${method}" th:text="${method}"></option>
+                    </select>
+                    <button class="btn btn-primary w-100 mt-3" type="submit">Place Order</button>
+                </form>
+            </aside>
+        </div>
+    </main>
+</div>
+<script th:src="@{/js/pos.js}"></script>
+</body>
+</html>

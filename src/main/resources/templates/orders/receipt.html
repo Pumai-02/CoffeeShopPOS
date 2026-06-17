@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Receipt</title>
+    <link th:href="@{/css/app.css}" rel="stylesheet">
+</head>
+<body class="receipt-page" onload="window.print()">
+<main class="receipt">
+    <h1>CoffeeShopPOS</h1>
+    <p th:text="${order.orderNumber}">ORD</p>
+    <p th:text="${#temporals.format(order.orderDate, 'yyyy-MM-dd HH:mm')}">date</p>
+    <hr>
+    <div th:each="detail : ${order.orderDetails}" class="receipt-row">
+        <span th:text="${detail.quantity + ' x ' + detail.productName}">1 x Coffee</span>
+        <strong th:text="${'$' + #numbers.formatDecimal(detail.lineTotal, 1, 2)}">$0.00</strong>
+    </div>
+    <hr>
+    <div class="receipt-row"><span>Subtotal</span><strong th:text="${'$' + #numbers.formatDecimal(order.subtotal, 1, 2)}"></strong></div>
+    <div class="receipt-row"><span>Discount</span><strong th:text="${'$' + #numbers.formatDecimal(order.discount, 1, 2)}"></strong></div>
+    <div class="receipt-row"><span>Tax</span><strong th:text="${'$' + #numbers.formatDecimal(order.tax, 1, 2)}"></strong></div>
+    <div class="receipt-row total"><span>Total</span><strong th:text="${'$' + #numbers.formatDecimal(order.total, 1, 2)}"></strong></div>
+    <p class="thanks">Thank you for your purchase.</p>
+</main>
+</body>
+</html>

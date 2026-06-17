@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Order Details')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/layout :: topbar('Order Details')}"></div>
+        <section class="panel narrow">
+            <div class="panel-header">
+                <h2 th:text="${order.orderNumber}">Order</h2>
+                <a class="btn btn-primary" th:href="@{/orders/{id}/receipt(id=${order.id})}" target="_blank">Print Receipt</a>
+            </div>
+            <p class="text-muted" th:text="${#temporals.format(order.orderDate, 'yyyy-MM-dd HH:mm')}">date</p>
+            <table class="table">
+                <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+                <tbody>
+                <tr th:each="detail : ${order.orderDetails}">
+                    <td th:text="${detail.productName}">Item</td>
+                    <td th:text="${detail.quantity}">1</td>
+                    <td th:text="${'$' + #numbers.formatDecimal(detail.unitPrice, 1, 2)}">$0.00</td>
+                    <td th:text="${'$' + #numbers.formatDecimal(detail.lineTotal, 1, 2)}">$0.00</td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="summary-box">
+                <div><span>Subtotal</span><strong th:text="${'$' + #numbers.formatDecimal(order.subtotal, 1, 2)}"></strong></div>
+                <div><span>Discount</span><strong th:text="${'$' + #numbers.formatDecimal(order.discount, 1, 2)}"></strong></div>
+                <div><span>Tax</span><strong th:text="${'$' + #numbers.formatDecimal(order.tax, 1, 2)}"></strong></div>
+                <div><span>Total</span><strong th:text="${'$' + #numbers.formatDecimal(order.total, 1, 2)}"></strong></div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

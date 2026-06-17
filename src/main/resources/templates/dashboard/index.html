@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Dashboard')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/layout :: topbar('Dashboard')}"></div>
+        <div class="stats-grid">
+            <div class="stat-card"><span>Today's Sales</span><strong th:text="${todaySales}">0</strong></div>
+            <div class="stat-card"><span>Total Orders</span><strong th:text="${totalOrders}">0</strong></div>
+            <div class="stat-card"><span>Today's Revenue</span><strong th:text="${'$' + #numbers.formatDecimal(todayRevenue, 1, 2)}">$0.00</strong></div>
+            <div class="stat-card"><span>Total Revenue</span><strong th:text="${'$' + #numbers.formatDecimal(totalRevenue, 1, 2)}">$0.00</strong></div>
+        </div>
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Today's Orders</h2>
+                <a th:href="@{/pos}" class="btn btn-primary">Open POS</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Order</th><th>Cashier</th><th>Payment</th><th>Total</th><th>Time</th><th></th></tr></thead>
+                    <tbody>
+                    <tr th:each="order : ${todayOrders}">
+                        <td th:text="${order.orderNumber}">ORD</td>
+                        <td th:text="${order.cashierName}">cashier</td>
+                        <td th:text="${order.paymentMethod}">CASH</td>
+                        <td th:text="${order.total != null ? '$' + order.total : '$0.00'}">$0.00</td>
+                        <td th:text="${order.orderDate != null ? #temporals.format(order.orderDate, 'HH:mm') : ''}">10:00</td>
+                        <td><a class="btn btn-sm btn-outline-primary" th:href="@{/orders/{id}(id=${order.id})}">View</a></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(todayOrders)}"><td colspan="6" class="text-center text-muted">No orders today.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

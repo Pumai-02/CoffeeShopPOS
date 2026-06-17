@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Products')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/layout :: topbar('Products')}"></div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Product Management</h2>
+                <a th:href="@{/products/new}" class="btn btn-primary">Add Product</a>
+            </div>
+            <form class="filter-bar" th:action="@{/products}" method="get">
+                <input class="form-control" name="keyword" th:value="${keyword}" placeholder="Search product">
+                <select class="form-select" name="categoryId">
+                    <option value="">All Categories</option>
+                    <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}" th:selected="${category.id == categoryId}"></option>
+                </select>
+                <button class="btn btn-outline-primary" type="submit">Search</button>
+            </form>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+                    <tbody>
+                    <tr th:each="product : ${products}">
+                        <td><img class="thumb" th:src="${#strings.isEmpty(product.imageUrl) ? '/uploads/default-coffee.svg' : product.imageUrl}"
+                                 onerror="this.onerror=null;this.src='/uploads/default-coffee.svg';" alt=""></td>
+                        <td><strong th:text="${product.name}">Latte</strong><div class="text-muted small" th:text="${product.description}"></div></td>
+                        <td th:text="${product.category.name}">Coffee</td>
+                        <td th:text="${'$' + #numbers.formatDecimal(product.price, 1, 2)}">$0.00</td>
+                        <td th:text="${product.stockQuantity}">0</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" th:href="@{/products/{id}/edit(id=${product.id})}">Edit</a>
+                            <form th:action="@{/products/{id}/delete(id=${product.id})}" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

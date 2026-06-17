@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Categories')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/layout :: topbar('Categories')}"></div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Category Management</h2>
+                <a th:href="@{/categories/new}" class="btn btn-primary">Add Category</a>
+            </div>
+            <div class="table-responsive mt-3">
+                <table class="table align-middle">
+                    <thead><tr><th>Name</th><th>Description</th><th></th></tr></thead>
+                    <tbody>
+                    <tr th:each="category : ${categories}">
+                        <td th:text="${category.name}">Coffee</td>
+                        <td th:text="${category.description}">Description</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" th:href="@{/categories/{id}/edit(id=${category.id})}">Edit</a>
+                            <form th:action="@{/categories/{id}/delete(id=${category.id})}" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

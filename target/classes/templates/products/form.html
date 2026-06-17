@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Product Form')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/layout :: topbar('Product Form')}"></div>
+        <section class="panel narrow">
+            <h2 th:text="${product.id == null ? 'Add Product' : 'Edit Product'}">Add Product</h2>
+            <div th:if="${error}" class="alert alert-danger mt-3" th:text="${error}"></div>
+            <form th:action="@{/products}" th:object="${product}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}">
+                <input type="hidden" th:field="*{imageUrl}">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input class="form-control" th:field="*{name}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" th:field="*{description}" rows="3"></textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Price</label>
+                        <input class="form-control" th:field="*{price}" type="number" step="0.01" min="0" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Stock</label>
+                        <input class="form-control" th:field="*{stockQuantity}" type="number" min="0" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" th:field="*{category}" required>
+                        <option value="">Choose category</option>
+                        <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Product Image</label>
+                    <div class="product-image-preview" th:if="${product.imageUrl}">
+                        <img th:src="${product.imageUrl}" alt="">
+                    </div>
+                    <div class="form-check mb-3" th:if="${product.id != null}">
+                        <input class="form-check-input" type="checkbox" name="removeImage" id="removeImage">
+                        <label class="form-check-label" for="removeImage">Remove current image</label>
+                        <div class="form-text">Checking this will delete the stored upload from the server.</div>
+                    </div>
+                    <input class="form-control" type="file" name="imageFile" accept="image/*">
+                </div>
+                <button class="btn btn-primary" type="submit">Save Product</button>
+                <a class="btn btn-light" th:href="@{/products}">Cancel</a>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>
